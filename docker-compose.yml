@@ -129,6 +129,26 @@ services:
       - "8088:8080"
     restart: unless-stopped
 
+
+  api-tests-runner:
+    image: ghcr.io/it-mentor-community-platform/api-tests-runner/api-tests-runner:dev${ARCH:-}
+    container_name: local-stack-api-tests-runner
+    environment:
+      - REST_API_KEY=local-stack-api-key
+      - POSTGRES_USERNAME=root
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=it_mentor_community_platform
+      - POSTGRES_HOST=database
+      - POSTGRES_PORT=5432
+      - POSTGRES_SCHEMA=api_tests_runner
+      - LOG_LEVEL=info
+    ports:
+      - "8089:8080"
+    depends_on:
+      - database
+    restart: unless-stopped
+
+
   kafka:
     image: apache/kafka:4.1.0
     container_name: local-stack-kafka
