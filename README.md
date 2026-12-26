@@ -42,6 +42,9 @@ database:5432).
 * **Interval repetition service**
   - внутреннее название/порт: `interval-repetition-service:8080`
   - внешний порт: `8088`
+* **API tests runner**
+    * внутреннее название/порт: `api-tests-runner:8080`
+    * внешний порт: `8089` 
 * **Prometheus**
     - внутреннее название/порт: `prometheus:9090`
     - внешний порт: `9090`
